@@ -1,6 +1,7 @@
 FROM ubuntu:24.04
 ADD --checksum=sha256:427c064216761a1e72a8b30f0d954d08cb6e4435a82091fb865afd20c8497285 https://curl.se/ca/cacert.pem /etc/ssl/certs/ca-certificates.crt
-RUN printf 'Acquire::https::CaInfo "/etc/ssl/certs/ca-certificates.crt";\n' > /etc/apt/apt.conf.d/99local-ca \
+RUN chmod 644 /etc/ssl/certs/ca-certificates.crt \
+    && printf 'Acquire::https::CaInfo "/etc/ssl/certs/ca-certificates.crt";\n' > /etc/apt/apt.conf.d/99local-ca \
     && find /etc/apt -maxdepth 2 -type f \( -name '*.sources' -o -name '*.list' \) \
         -exec sed -i 's#http://archive.ubuntu.com/#https://azure.archive.ubuntu.com/#g; s#http://security.ubuntu.com/#https://azure.archive.ubuntu.com/#g; s#http://ports.ubuntu.com/#https://azure.archive.ubuntu.com/#g' '{}' + \
     && apt-get update && apt-get install -y --no-install-recommends python3 nginx ttyd openssl iproute2 \
