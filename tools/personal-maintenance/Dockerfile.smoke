@@ -1,6 +1,5 @@
-FROM node:24.18.0-bookworm-slim@sha256:6f7b03f7c2c8e2e784dcf9295400527b9b1270fd37b7e9a7285cf83b6951452d AS certs
 FROM ubuntu:24.04
-COPY --from=certs /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+ADD --checksum=sha256:427c064216761a1e72a8b30f0d954d08cb6e4435a82091fb865afd20c8497285 https://curl.se/ca/cacert.pem /etc/ssl/certs/ca-certificates.crt
 RUN find /etc/apt -maxdepth 2 -type f \( -name '*.sources' -o -name '*.list' \) \
         -exec sed -i 's#http://archive.ubuntu.com/#https://azure.archive.ubuntu.com/#g; s#http://security.ubuntu.com/#https://azure.archive.ubuntu.com/#g; s#http://ports.ubuntu.com/#https://azure.archive.ubuntu.com/#g' '{}' + \
     && apt-get update && apt-get install -y --no-install-recommends python3 nginx ttyd openssl iproute2 \
