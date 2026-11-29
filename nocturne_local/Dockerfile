@@ -16,7 +16,7 @@ COPY --from=node /usr/local/ /usr/local/
 RUN printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d \
     && chmod 755 /usr/sbin/policy-rc.d \
     && find /etc/apt -maxdepth 2 -type f \( -name '*.sources' -o -name '*.list' \) \
-         -exec sed -i 's#http://archive.ubuntu.com/#https://archive.ubuntu.com/#g; s#http://security.ubuntu.com/#https://security.ubuntu.com/#g' '{}' + \
+         -exec sed -i 's#http://archive.ubuntu.com/#https://archive.ubuntu.com/#g; s#http://security.ubuntu.com/#https://security.ubuntu.com/#g; s#http://ports.ubuntu.com/#https://ports.ubuntu.com/#g' '{}' + \
     && apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl nginx libnginx-mod-http-js python3 openssl tini ttyd \
     && install -d /usr/share/postgresql-common/pgdg /etc/postgresql-common \
