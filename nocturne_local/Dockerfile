@@ -1,7 +1,7 @@
 # API and frontend are paired by upstream.json and pinned by OCI digest.
-FROM ghcr.io/nightscout/nocturne/nocturne-web@sha256:5f75754bdacb25ce7df60b8faf6a42e6d9c5b095c5fb6250b219d822e4fa5e69 AS web
+FROM ghcr.io/nightscout/nocturne/nocturne-web@sha256:a90f8bed1ac01046a0b435fd5fb1db061988d4af53506daab82a1a5cf08dadec AS web
 FROM node:24.18.0-bookworm-slim@sha256:6f7b03f7c2c8e2e784dcf9295400527b9b1270fd37b7e9a7285cf83b6951452d AS node
-FROM ghcr.io/nightscout/nocturne/nocturne-api@sha256:2e34703748d778a6a17e4b56d3c968b8ec610918a16cc426b14dafedde9d248f
+FROM ghcr.io/nightscout/nocturne/nocturne-api@sha256:9320117f189809d438bba04f9930c280ff87adb54df026031e564b4dd6d65b1a
 
 USER root
 ARG BUILD_VERSION=1.0.121301
@@ -11,10 +11,12 @@ LABEL io.hass.version="${BUILD_VERSION}" io.hass.type="app" io.hass.arch="${BUIL
       org.opencontainers.image.source="https://github.com/smokkelaar/nocturne-home-assistant" \
       org.opencontainers.image.licenses="AGPL-3.0-only"
 
-# API image is Ubuntu noble/glibc. Do not copy the Alpine/musl Node executable.
+# API image is Ubuntu/glibc. Do not copy the Alpine/musl Node executable.
 COPY --from=node /usr/local/ /usr/local/
 RUN printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d \
     && chmod 755 /usr/sbin/policy-rc.d \
+    && find /etc/apt -maxdepth 2 -type f \( -name '*.sources' -o -name '*.list' \) \
+         -exec sed -i 's#http://archive.ubuntu.com/#https://azure.archive.ubuntu.com/#g; s#http://security.ubuntu.com/#https://azure.archive.ubuntu.com/#g; s#http://ports.ubuntu.com/#https://azure.archive.ubuntu.com/#g' '{}' + \
     && apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl nginx libnginx-mod-http-js python3 openssl tini ttyd \
     && install -d /usr/share/postgresql-common/pgdg /etc/postgresql-common \
