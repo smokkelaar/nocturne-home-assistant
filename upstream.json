@@ -1,13 +1,13 @@
 {
-  "version": "0.3.4",
-  "tag": "v0.3.4",
-  "commit": "d3e0a5a135bf438f38dbdd89afaf178e0f1071a9",
+  "version": "0.3.5",
+  "tag": "v0.3.5",
+  "commit": "390a17ad53ee3926f0e93f1286667a94a494609c",
   "api": {
-    "tag": "0.3.4",
-    "digest": "sha256:9320117f189809d438bba04f9930c280ff87adb54df026031e564b4dd6d65b1a"
+    "tag": "0.3.5",
+    "digest": "sha256:e5e5fb8b0d5d2a238212219e1fb2057e07fa100b8c9739407575f1d8c0a0a59b"
   },
   "web": {
-    "tag": "0.3.4",
-    "digest": "sha256:a90f8bed1ac01046a0b435fd5fb1db061988d4af53506daab82a1a5cf08dadec"
+    "tag": "0.3.5",
+    "digest": "sha256:29f8e37ef18adca41d4f10936fac0c0ed804a2bb5c187e7a0331135d92fb2736"
   }
 }
