@@ -1,3 +1,7 @@
+## Unreleased source candidate
+
+- Latest source prepared: `164d191c11946d34125d06df0ca9a565994ba72f`. The existing published image remains advertised until registry promotion.
+
 ## 1.0.115601
 
 - New 1.x distribution: prebuilt GitHub/GHCR images for AMD64 and ARM64. HAOS downloads the tested image; no local compilation.

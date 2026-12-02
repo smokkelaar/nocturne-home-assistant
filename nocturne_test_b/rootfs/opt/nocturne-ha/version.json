@@ -17,5 +17,5 @@
   "default_public_url": "https://homeassistant.local:8452",
   "cookie_namespace": "NocturneTestB_",
   "source_at": "2026-11-25T21:59:23Z",
-  "personal": "0.4.0"
+  "personal": "0.4.1"
 }
