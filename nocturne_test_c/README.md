@@ -1,3 +1,3 @@
 # Nocturne Test C
 
-Personal PR #109, exact source `a2be5df3c9c7b422d44a3fddc56108c69e24ec39`. [Review the change](https://github.com/smokkelaar/nocturne-personal/pull/109). Default host port 8453, separate data and cookies.
+Personal 0.4.1, exact source `fc7bdbca9ce961fb133a1f1cca84768d6cbd8507`, based on official Nocturne main `164d191c11946d34125d06df0ca9a565994ba72f`. Default host port 8453, separate data and cookies.

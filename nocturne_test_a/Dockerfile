@@ -1,4 +1,4 @@
-# Both API and web are compiled from the same checksum-verified Google Health source.
+# Both API and web are compiled from the same checksum-verified Personal source.
 FROM node:24.18.0-bookworm-slim@sha256:6f7b03f7c2c8e2e784dcf9295400527b9b1270fd37b7e9a7285cf83b6951452d AS node
 FROM rust@sha256:b36c246742b4d323472588f789601be34eb4af053255e2af53969078ee8dcec7 AS rust
 FROM mcr.microsoft.com/dotnet/sdk@sha256:7913685c883a29dd8ba79da96172f5c6b29ed9be706ebe95935e3ef45f19c9c1 AS source
@@ -11,10 +11,10 @@ ENV CI=true DOTNET_CLI_TELEMETRY_OPTOUT=1 NODE_OPTIONS=--max-old-space-size=6144
 RUN printf '\n=== Nocturne build phase 1/7: install build tools ===\n' \
     && apt-get update && apt-get install -y --no-install-recommends build-essential pkg-config libssl-dev ca-certificates \
     && npm install -g pnpm@11.5.0
-ADD --checksum=sha256:44dc519c2ef6e6129a6e72455732da9ec070517eaf4b1507a236532dec6dab77 https://codeload.github.com/smokkelaar/nocturne-personal/tar.gz/b3a7b676f1aae934e0ce2a130f216641ef27aba7 /tmp/source.tar.gz
+ADD --checksum=sha256:63007d18844cb86fe1996924e32191e7103448e04b394810296a22eec50a8ab7 https://codeload.github.com/smokkelaar/nocturne-personal/tar.gz/fc7bdbca9ce961fb133a1f1cca84768d6cbd8507 /tmp/source.tar.gz
 RUN printf '\n=== Nocturne build phase 2/7: verify and unpack source ===\n' \
     && mkdir /src && tar -xzf /tmp/source.tar.gz --strip-components=1 -C /src
-ADD --keep-git-dir=false https://github.com/ryceg/water-ui.git#30918ec89bd1f400a86cc427c95d7679dc2eed4a /src/src/Web/vendor/water-ui
+ADD --keep-git-dir=false https://github.com/ryceg/water-ui.git#8acf0dd2dc9a521bc571bada8f5c00880fb76a70 /src/src/Web/vendor/water-ui
 WORKDIR /src/src/Web
 RUN printf '\n=== Nocturne build phase 3/7: install web dependencies and build bridge ===\n' \
     && pnpm install --frozen-lockfile && pnpm --filter @nocturne/bridge run build
