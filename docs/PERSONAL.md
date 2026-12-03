@@ -1,10 +1,11 @@
 # Nocturne Personal Release
 
-## Interactive dashboard documentation — Personal 0.3.35
+## Interactive dashboard documentation — Personal 0.4.1
 
 Personal follows the approved upstream main base
-`5ad70cbffb8e9cf5f4e9e03133a3c68718b90dca`. Other channels keep their existing
-source pins and app identities.
+`164d191c11946d34125d06df0ca9a565994ba72f`. Test A, B and C now use the
+same Personal source with separate data, ports and sessions. Their earlier test
+features remain in their review branches for later reintroduction.
 
 Open the book beside Nocturne for help about the current page. Documentation
 navigation does not change the underlying page. Close it with the book, Close,
@@ -47,6 +48,9 @@ and backups. Installing or updating Personal does not migrate Official or Latest
 | Official | 8448 | Official Nocturne release |
 | Latest | 8449 | Approved upstream Daily commit |
 | Personal | 8450 | Personal fork on the approved Daily base |
+| Test A | 8451 | Same approved Personal source, isolated instance |
+| Test B | 8452 | Same approved Personal source, isolated instance |
+| Test C | 8453 | Same approved Personal source, isolated instance |
 
 ## Features in Personal 0.3.11-2
 

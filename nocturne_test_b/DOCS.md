@@ -79,7 +79,7 @@ Automatic app updates are optional per app in HA. Enable them only for **Nocturn
 
 From wrapper **0.1.10**, all six variants offer **Consciously skip gateway check** (`skip_gateway_check`, default false). Only effective with `gateway_auth: false`; save and restart this app. It skips only the wrapper authentication probe; Nocturne access/share permissions and TLS/host checks still apply. The helper prominently shows `GATEWAY_SKIPPED`. Test A now uses the same visible settings: migrate old `verify_native_auth: false` to `skip_gateway_check: true`, remove the old YAML key, save and restart. The canonical option takes precedence; restore the guard with `skip_gateway_check: false`. [Configuration and rollback](https://github.com/smokkelaar/nocturne-home-assistant/blob/main/docs/GATEWAY.md).
 
-This isolated channel tests [Personal PR #108](https://github.com/smokkelaar/nocturne-personal/pull/108) at `06bc5e3ca08a62cb08e9023d4eec2bcd8d002536`. Gecombineerde reviewfixes van upstream #4060 en #4061: eHbA1c-grafiek en Eigen rapport, op schone nightscout main.
+This isolated channel uses the same source as Personal 0.4.1: `fc7bdbca9ce961fb133a1f1cca84768d6cbd8507`.
 
 ## Experimental maintenance
 

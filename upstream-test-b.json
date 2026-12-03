@@ -1,16 +1,33 @@
 {
-  "channel": "personal-pr",
+  "channel": "personal",
   "repository": "smokkelaar/nocturne-personal",
-  "pull_request": 108,
-  "pull_request_url": "https://github.com/smokkelaar/nocturne-personal/pull/108",
-  "commit": "06bc5e3ca08a62cb08e9023d4eec2bcd8d002536",
-  "commit_at": "2026-11-25T21:59:23Z",
-  "base_commit": "c8d288bcb063ac19b0a586763bb83988cf1ac3e0",
-  "base_commit_at": "2026-11-25T20:34:37Z",
-  "archive_sha256": "dc61eb1d865c3e4b105042bddb732d5a55e88175660ccb3ee053c3e36ec66012",
-  "purpose": "Gecombineerde reviewfixes van upstream #4060 en #4061: eHbA1c-grafiek en Eigen rapport, op schone nightscout main.",
-  "docs_note": "Gecombineerde reviewfixes van upstream #4060 en #4061: eHbA1c-grafiek en Eigen rapport, op schone nightscout main.",
-  "test_plan": "Controleer in % en mmol/mol: 3/6 maanden, 1 jaar en Alles; maandgrens 31 augustus; zoom met de overzichtsbalk en Reset; print houdt de gekozen datums. Labuitslagen vóór en na glucosehistorie en boven/onder de schatting blijven zichtbaar met tooltip. Eigen rapport: eHbA1c en Lab HbA1c tonen de gekozen eenheid; een enkele dag toont een punt; meng lab, TIR en gemiddelde glucose; controleer een gebruiker met beperkte historie en een profiel zonder tijdzone.",
+  "version": "0.4.1",
+  "commit": "fc7bdbca9ce961fb133a1f1cca84768d6cbd8507",
+  "commit_at": "2026-12-02T09:11:32Z",
+  "upstream": {
+    "channel": "main",
+    "commit": "164d191c11946d34125d06df0ca9a565994ba72f",
+    "workflow_run": 46814530277,
+    "commit_at": "2026-12-02T05:05:18Z",
+    "published_at": "2026-12-02T05:05:22Z",
+    "api": {
+      "tag": "main-164d191",
+      "digest": "sha256:561e50e05b3f658e4713ce030a9bdc61cce7bda7e9861ea08a7849fcb8e1d341",
+      "platforms": {
+        "amd64": "sha256:561e50e05b3f658e4713ce030a9bdc61cce7bda7e9861ea08a7849fcb8e1d341",
+        "arm64": "sha256:f416ebebce55c974a92e3fa26135c23b36cdfa8efea61c29913cb1197dd930bb"
+      }
+    },
+    "web": {
+      "tag": "main-164d191",
+      "digest": "sha256:d9599f70d6497d565fe838ac82866c00a1cdf4657b77d707ca651e23d2f7e6fc",
+      "platforms": {
+        "amd64": "sha256:d9599f70d6497d565fe838ac82866c00a1cdf4657b77d707ca651e23d2f7e6fc",
+        "arm64": "sha256:3d9f5a1b44baaab68d33cb4a27e02a34e89775821b9ac5c1d880dfad4ba83837"
+      }
+    }
+  },
+  "archive_sha256": "63007d18844cb86fe1996924e32191e7103448e04b394810296a22eec50a8ab7",
   "submodules": [
     {
       "path": "src/Web/vendor/water-ui",

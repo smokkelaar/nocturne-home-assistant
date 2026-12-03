@@ -1,5 +1,5 @@
 FROM ubuntu:24.04
-ADD --checksum=sha256:427c064216761a1e72a8b30f0d954d08cb6e4435a82091fb865afd20c8497285 https://curl.se/ca/cacert.pem /etc/ssl/certs/ca-certificates.crt
+ADD --checksum=sha256:e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12 https://curl.se/ca/cacert.pem /etc/ssl/certs/ca-certificates.crt
 RUN chmod 644 /etc/ssl/certs/ca-certificates.crt \
     && printf 'Acquire::https::CaInfo "/etc/ssl/certs/ca-certificates.crt";\n' > /etc/apt/apt.conf.d/99local-ca \
     && find /etc/apt -maxdepth 2 -type f \( -name '*.sources' -o -name '*.list' \) \
