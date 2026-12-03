@@ -120,8 +120,9 @@ jobs:
             checks, a full container smoke test and previous-Latest-to-candidate cold upgrade
             rehearsal passed before this proposal was created.
 
-            Latest stops at the upstream `main` commit that Personal builds on. Personal and
-            Test A/B/C move their approved base to it in this same PR; their sources stay pinned.
+            Latest stops at the upstream `main` commit that Personal builds on. Personal follows
+            that base. Test A/B/C follow Personal when their source lock selects Personal; a
+            separately pinned test PR retains its own source until reviewed for promotion.
             It never reads or changes a user's HA installation, Official app data, accounts,
             passkeys or health data. Required repository validation is dispatched below;
             auto-merge remains blocked unless those protected checks pass.
