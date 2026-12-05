@@ -2,36 +2,27 @@
 
 Wat staat er op elke Nocturne-app in Home Assistant, wat moet Sebastiaan daar nog bekijken, en hoe.
 
-**Bijgewerkt:** 26 november 2026 (NL-tijd)
+**Bijgewerkt:** 5 december 2026 (NL-tijd)
 
-**Stand 21 november** (HA-store, [publicatie #237](https://github.com/smokkelaar/nocturne-home-assistant/pull/237)):
+**Stand 5 december, avond** (HA-store, pakket 1.0.128001: [bron-PR #267](https://github.com/smokkelaar/nocturne-home-assistant/pull/267) en [storepublicatie #268](https://github.com/smokkelaar/nocturne-home-assistant/pull/268)):
 
 | App | Poort | Bron | Doel |
 |---|---|---|---|
-| Official (deze repo) | 8448 | officiële release v0.3.2, store 1.0.115601 | nieuwste release |
-| Latest (deze repo) | 8449 | nightscout main `cf719c4` (19 nov), store 1.0.115601, volgt main daarna dagelijks | nieuwste main |
-| Personal | 8450 | Personal 0.4.0 = nightscout main `cf719c4` + de help (boekicoon), commit `701a289`, store 1.0.116501 | eigen wensen op de nieuwste main; volgt Latest weer |
-| Test A | 8451 | Personal PR #104 (meervoudsvormen) op schone nightscout main `a29dbba`, store 1.0.116501 | featuretest meervoudsvormen |
-| Test B | 8452 | Personal PR #108, commit `06bc5e3`, upstream #4060 + #4061 met reviewfixes, store 1.0.120201 | eHbA1c-grafiek en Eigen rapport |
-| Test C | 8453 | Personal PR #109, commit `a2be5df`, upstream #3080 met reviewfixes, store 1.0.120201 | kleuren en focus in het jaaroverzicht |
-| Stable (upstream-repo) | 8448 | officiële release v0.3.2, store 0.2.44701 | nieuwste release |
-| Main (upstream-repo) | 8449 | nightscout main `cf719c4`, store 0.2.44701, volgt main daarna dagelijks | nieuwste main |
+| Official (deze repo) | 8448 | officiële release v0.4.0 | nieuwste release |
+| Latest (deze repo) | 8449 | nightscout main `62f3595` (5 dec) | nieuwste main |
+| Personal | 8450 | Personal 0.4.3 = nightscout main `62f3595` + de help (boekicoon), commit `71a43e8` ([Personal #112](https://github.com/smokkelaar/nocturne-personal/pull/112)) | eigen wensen op de nieuwste main |
+| Test A | 8451 | zelfde bron als Personal (0.4.3) | vrij voor een volgende featuretest |
+| Test B | 8452 | zelfde bron als Personal (0.4.3) | vrij voor een volgende featuretest |
+| Test C | 8453 | zelfde bron als Personal (0.4.3) | vrij voor een volgende featuretest |
+| Stable (upstream-repo) | 8448 | officiële release v0.4.0, store 0.2.46701 | nieuwste release |
+| Main (upstream-repo) | 8449 | nightscout main `62f3595`, store 0.2.46801 | nieuwste main |
 
-Op 21 nov 16:45 kregen Test A, B, C en Personal pakket 1.0.116501. Alleen Test A kreeg nieuwe inhoud (meervoudsvormen). Personal en Test B/C hebben dezelfde inhoud, met een herstel in het bouwrecept: de ARM64-build laadde een oude alarm-bibliotheek uit het basisimage. Official en Latest blijven op 1.0.115601. Op 23 nov 16:30 kregen Test B en C pakket 1.0.117601 met de eHbA1c-grafiek (#105 en #106).
+Sinds 4 december ([HA #260](https://github.com/smokkelaar/nocturne-home-assistant/pull/260)) draaien Test A, B en C dezelfde bron als Personal, zodat alle apps de nieuwste software hebben. De eerdere featuretests (meervoudsvormen #104, eHbA1c #108, jaaroverzichtkleuren #109) staan nog in hun Personal-PR's en kunnen later opnieuw op een testinstantie worden gezet. De beschrijvingen onder "Per instantie" gaan over die eerdere bronnen.
 
-**Release-overgang 16 november:** na de verplichte v0.3.0-migratiebridge gingen alle HA-apps naar de officiële Nocturne v0.3.2. De onderstaande featuretests beschrijven de eerdere Personal- en Test-bronnen; die staan op [archive/channel-source-pre-v032](https://github.com/smokkelaar/nocturne-home-assistant/tree/archive/channel-source-pre-v032) en zijn nu niet actief. De afzonderlijke HA-installaties, tenantgegevens en onderhoudsfuncties blijven bestaan.
+Nieuw in main `62f3595` ten opzichte van vanochtend (`3effc85`): Tandem-synchronisatie herdateert verschoven rijen, Wrapped crasht niet meer bij een wisselende dia, tellingen gaan via meervoudsvormen, maaltijdgewoonten in de rapportwerkruimte, Pebble- en v3-profielcompatibiliteit, en Spaanse/Wrapped/AGP-vertalingen.
 
-Vernieuw eerst de store in HA: Instellingen → Apps → Store → ⋮ → Controleren op updates.
+Vernieuw eerst de store in HA: Instellingen → Apps → App store → ⋮ → Controleren op updates.
 
-## Reviewcontrole voor 26 november 2026
-
-Test A blijft ongewijzigd op de meervoudsvormentest. Test B combineert de bijgewerkte upstream-PR's [#4060](https://github.com/nightscout/nocturne/pull/4060) en [#4061](https://github.com/nightscout/nocturne/pull/4061); Test C bevat [#3080](https://github.com/nightscout/nocturne/pull/3080). De bron is per kanaal op een volledige commit en archiefchecksum vastgezet. De publicatie moet beide architecturen en de start-, herstel- en upgradetests doorlopen voordat de storeversie wordt verhoogd.
-
-- **Test B, poort 8452:** [testbron #108](https://github.com/smokkelaar/nocturne-personal/pull/108). Controleer de eHbA1c-grafiek in % en mmol/mol. Test de periodeknoppen, een maandgrens zoals 31 augustus, de overzichtsbalk, Alles en Reset. Print een ingezoomde grafiek: de gekozen datums moeten zichtbaar blijven. Labuitslagen vóór/na de glucosehistorie en boven/onder de schattingen moeten volledig zichtbaar zijn en een tooltip tonen. Een lege plek bij een labdatum mag geen lege tooltip tonen.
-- **Test B, Eigen rapport:** voeg eHbA1c en Lab HbA1c toe, ook voor één dag. Controleer de eenheden bij de signaalkeuze, assen, legenda, waarden en afgeleide verhoudingen. In procenten kunnen lab HbA1c, TIR en gemiddelde glucose samen op twee assen. In mmol/mol zijn dat drie verschillende eenheden en moet de validator uitleggen waarom een extra track nodig is. Test een beperkte gebruiker en een profiel zonder tijdzone: er mag geen misleidende schatting verschijnen. Een korte periode zonder nieuwe metingen kan met oudere glucose uit het terugkijkvenster wel een schatting hebben.
-- **Test C, poort 8453:** [testbron #109](https://github.com/smokkelaar/nocturne-personal/pull/109). Begin bij Avg glucose in mmol/L: wit en rood als uiteinden, zwart op 9,2, Dim outside 70%. Het verloop moet wit–zwart–rood zijn. Verplaats kleur- en focusbereik afzonderlijk. Zet een kleurgrens precies op een kleuruiteinde: beide grepen moeten apart sleepbaar blijven, ook op mobiel. Een heel smal bereik mag geen grens op het uiteinde toevoegen. Test bij TDD/Carbs zonder geladen gegevens: de automatische focusbediening is uitgeschakeld, en na laden blijft geen onbedoeld kleurbereik van 0–1 opgeslagen. Een negatief bereik moet minimum 0 noemen. Test Reset en de bijgewerkte handleiding.
-
-**Publicatiestatus:** Test B en C zijn gebouwd als **1.0.120201**. Beide architecturen zijn geslaagd voor start, eigenaar-/TOTP-herstel, koude back-up/herstel en upgrade; de publieke images en bronlabels zijn gecontroleerd in [publicatierun 45709881230](https://github.com/smokkelaar/nocturne-home-assistant/actions/runs/45709881230). [Storepublicatie #252](https://github.com/smokkelaar/nocturne-home-assistant/pull/252) bevat ook de bijbehorende bronpinnen en deze testinstructies. Vernieuw na de storepublicatie de HA-store en update Test B en C. Test A blijft op 1.0.116501.
 ## Spelregels
 
 - Een nieuwe feature test je op Test A, B of C tegen een **schone nightscout main met alleen die ene feature erbij**, tenzij expliciet anders is afgesproken.
@@ -43,10 +34,10 @@ Test A blijft ongewijzigd op de meervoudsvormentest. Test B combineert de bijgew
 
 | # | Waar | Wat | Status |
 |---|---|---|---|
-| 1 | Test A (8451) | Meervoudsvormen ([Personal PR #104](https://github.com/smokkelaar/nocturne-personal/pull/104)), voor een upstream issue + draft-PR | Klaar om te testen in 1.0.116501 (21 nov), zie Per instantie → Test A |
-| 5 | Test B (8452) | eHbA1c-grafiek en Eigen rapport, inclusief reviewfixes voor upstream #4060 en #4061 ([testbron #108](https://github.com/smokkelaar/nocturne-personal/pull/108)) | Pakket 1.0.120201; zie Reviewcontrole voor 26 november en Per instantie → Test B |
-| 6 | Test C (8453) | Jaaroverzichtkleuren, inclusief reviewfixes voor upstream #3080 ([testbron #109](https://github.com/smokkelaar/nocturne-personal/pull/109)) | Pakket 1.0.120201; zie Reviewcontrole voor 26 november en Per instantie → Test C |
-| 2 | Personal (8450) | Help terug op de nieuwste main (0.4.0) | Klaar om te testen in 1.0.115601 (21 nov), zie Per instantie → Personal |
+| 1 | Test A (8451) | Meervoudsvormen ([Personal PR #104](https://github.com/smokkelaar/nocturne-personal/pull/104)), voor een upstream issue + draft-PR | Niet actief: Test A draait sinds 4 dec Personal; #104 wacht op een nieuwe testronde |
+| 5 | Test B (8452) | eHbA1c-grafiek en Eigen rapport, inclusief reviewfixes voor upstream #4060 en #4061 ([testbron #108](https://github.com/smokkelaar/nocturne-personal/pull/108)) | Niet actief: Test B draait sinds 4 dec Personal; #108 wacht op een nieuwe testronde |
+| 6 | Test C (8453) | Jaaroverzichtkleuren, inclusief reviewfixes voor upstream #3080 ([testbron #109](https://github.com/smokkelaar/nocturne-personal/pull/109)) | Niet actief: Test C draait sinds 4 dec Personal; #109 wacht op een nieuwe testronde |
+| 2 | Personal (8450) | Personal 0.4.3 op main `62f3595`: het boekicoon staat er nog en de help opent per pagina | Klaar om te testen in pakket 1.0.128001 (5 dec) |
 | 4 | Personal (8450) | Jaaroverzicht: buitenste bolletjes verplaatsen; eHbA1c-tooltip; help | Getest op 0.3.43 (27 okt): extra decimalen goed, bolletjes en tooltip nog niet goed, help-icoon ontbrak. Personal 0.3.45 bevat de fixes van [#82](https://github.com/smokkelaar/nocturne-personal/pull/82) en het help-icoon van [#88](https://github.com/smokkelaar/nocturne-personal/pull/88). Getest op 0.3.45 (28 okt): kleuren werken. Dim op aparte regel, presets, Mirror en Swap weg, + in de kleurenrij, verloop tussen de kleuren: aangepast in [#92](https://github.com/smokkelaar/nocturne-personal/pull/92) (0.3.46). Getest op 0.3.46 (29 okt): teksten in de kleurenrij ontbraken en het HbA1c-vangbereik was te groot; beide aangepast in [#93](https://github.com/smokkelaar/nocturne-personal/pull/93) (0.3.47). **Let op:** deze jaaroverzicht- en eHbA1c-onderdelen zitten niet in Personal 0.4.0; ze lopen via upstream-PR's #3080 en #3078 (Test B en C) |
 
 ## Upstream-PR's na de Copilot-reviews (1 nov)
