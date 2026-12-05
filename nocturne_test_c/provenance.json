@@ -2,25 +2,77 @@
   "format": 1,
   "channel": "test-c",
   "package": "nocturne_test_c",
-  "version": "1.0.127401",
+  "version": "1.0.128001",
   "repository": "smokkelaar/nocturne-home-assistant",
-  "wrapper_commit": "a3c1267710995d69d45388ab3f4b451110bc703c",
-  "recipe": "4408c2bf4e8b984c3814d76764b9db1519784a54fe0ee6d41c13e2b27669ad72",
+  "wrapper_commit": "9e0fe19321b015e4019360f0cdd49df484beb951",
+  "recipe": "19067aa649871f63fd928146dc5f6348ab99da16dced5d30b69bbe7f9dd00738",
   "source_repository": "smokkelaar/nocturne-personal",
-  "source_commit": "716f1ed7df94830b08a6b9846ef72d4c00ab3f22",
+  "source_commit": "71a43e8ffea1ef8029b58ae31bead2c17c47bd7c",
   "architectures": [
     "amd64",
     "arm64"
   ],
   "runtime_pins": {
     "amd64": {
-      "api": "sha256:46bd907f00b4196e9cd4826f588820205f7573cc560be43b52cf824039e0449b"
+      "api": "sha256:182b8d4b5099f38d603da67cfb16d92339c3ec8f365927614606237daa3c3907"
     },
     "arm64": {
-      "api": "sha256:46cf6712c301a02b0b4199b34a105798cb99f3e0d017b280900b414a6879e3af"
+      "api": "sha256:6de3d862f6d448158418798bd21c4a31636fa8b62ec0c80a015a8073e9ef932d"
     }
   },
   "config": {
+    "name": "Nocturne Test C",
+    "version": "1.0.128001",
+    "slug": "nocturne_test_c",
+    "description": "Vooraf gebouwd 1.x \u00b7 AMD64/ARM64 \u00b7 Personal 0.4.3 \u00b7 HA wrapper 0.1.13. Experimental; not for clinical use.",
+    "url": "https://github.com/smokkelaar/nocturne-home-assistant",
+    "arch": [
+      "amd64",
+      "aarch64"
+    ],
+    "startup": "application",
+    "boot": "manual",
+    "init": false,
+    "timeout": 120,
+    "ingress": true,
+    "ingress_port": 8099,
+    "panel_icon": "mdi:heart-pulse",
+    "panel_title": "Nocturne Test C",
+    "panel_admin": true,
+    "ports": {
+      "8448/tcp": 8453
+    },
+    "ports_description": {
+      "8448/tcp": "Nocturne HTTPS - alleen lokaal gebruiken; extra toegangscode staat in de HA-webinterface"
+    },
+    "map": [
+      {
+        "type": "ssl",
+        "read_only": true
+      }
+    ],
+    "backup": "cold",
+    "options": {
+      "public_url": "https://homeassistant.local:8453",
+      "certificate": "",
+      "private_key": "",
+      "gateway_auth": true,
+      "skip_gateway_check": false,
+      "maintenance_enabled": false,
+      "maintenance_password": ""
+    },
+    "schema": {
+      "public_url": "url",
+      "certificate": "str",
+      "private_key": "str",
+      "gateway_auth": "bool",
+      "skip_gateway_check": "bool",
+      "maintenance_enabled": "bool",
+      "maintenance_password": "password"
+    },
+    "image": "ghcr.io/smokkelaar/nocturne-home-assistant/nocturne-test-c-{arch}"
+  },
+  "previous_config": {
     "name": "Nocturne Test C",
     "version": "1.0.127401",
     "slug": "nocturne_test_c",
@@ -72,60 +124,8 @@
     },
     "image": "ghcr.io/smokkelaar/nocturne-home-assistant/nocturne-test-c-{arch}"
   },
-  "previous_config": {
-    "name": "Nocturne Test C",
-    "version": "1.0.125701",
-    "slug": "nocturne_test_c",
-    "description": "Vooraf gebouwd 1.x \u00b7 AMD64/ARM64 \u00b7 Personal 0.4.1 \u00b7 HA wrapper 0.1.13. Experimental; not for clinical use.",
-    "url": "https://github.com/smokkelaar/nocturne-home-assistant",
-    "arch": [
-      "amd64",
-      "aarch64"
-    ],
-    "startup": "application",
-    "boot": "manual",
-    "init": false,
-    "timeout": 120,
-    "ingress": true,
-    "ingress_port": 8099,
-    "panel_icon": "mdi:heart-pulse",
-    "panel_title": "Nocturne Test C",
-    "panel_admin": true,
-    "ports": {
-      "8448/tcp": 8453
-    },
-    "ports_description": {
-      "8448/tcp": "Nocturne HTTPS - alleen lokaal gebruiken; extra toegangscode staat in de HA-webinterface"
-    },
-    "map": [
-      {
-        "type": "ssl",
-        "read_only": true
-      }
-    ],
-    "backup": "cold",
-    "options": {
-      "public_url": "https://homeassistant.local:8453",
-      "certificate": "",
-      "private_key": "",
-      "gateway_auth": true,
-      "skip_gateway_check": false,
-      "maintenance_enabled": false,
-      "maintenance_password": ""
-    },
-    "schema": {
-      "public_url": "url",
-      "certificate": "str",
-      "private_key": "str",
-      "gateway_auth": "bool",
-      "skip_gateway_check": "bool",
-      "maintenance_enabled": "bool",
-      "maintenance_password": "password"
-    },
-    "image": "ghcr.io/smokkelaar/nocturne-home-assistant/nocturne-test-c-{arch}"
-  },
   "digests": {
-    "amd64": "sha256:555eab2d2767223a6694d2da80b2e257b53d867300ae951e58d7be2e02f079c1",
-    "aarch64": "sha256:c2b6ea1b74119a623f567659664d8da64e370d775ddb0ab872ee06dbd7a75c9c"
+    "amd64": "sha256:a6c6fdfe28eb42a228158d170fe0b5c6fe5ba2467f7d77325b83b2979569ac69",
+    "aarch64": "sha256:b8bd4c4f1bffa83eb21d453d8f7c8ffe129d5275ea68d54e590743bd3a52aeae"
   }
 }
