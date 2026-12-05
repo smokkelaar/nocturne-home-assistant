@@ -1,23 +1,23 @@
 {
   "channel": "main",
-  "commit": "3effc85745cbb8b9b7d49b0bc715d990a03fe0a5",
-  "workflow_run": 47476393448,
-  "commit_at": "2026-12-05T04:01:27Z",
-  "published_at": "2026-12-05T04:01:31Z",
+  "commit": "62f35954e0387df9dcef581846d3c5a26facb4e7",
+  "workflow_run": 47532486521,
+  "commit_at": "2026-12-05T14:47:14Z",
+  "published_at": "2026-12-05T14:47:18Z",
   "api": {
-    "tag": "main-3effc85",
-    "digest": "sha256:46bd907f00b4196e9cd4826f588820205f7573cc560be43b52cf824039e0449b",
+    "tag": "main-62f3595",
+    "digest": "sha256:182b8d4b5099f38d603da67cfb16d92339c3ec8f365927614606237daa3c3907",
     "platforms": {
-      "amd64": "sha256:46bd907f00b4196e9cd4826f588820205f7573cc560be43b52cf824039e0449b",
-      "arm64": "sha256:46cf6712c301a02b0b4199b34a105798cb99f3e0d017b280900b414a6879e3af"
+      "amd64": "sha256:182b8d4b5099f38d603da67cfb16d92339c3ec8f365927614606237daa3c3907",
+      "arm64": "sha256:6de3d862f6d448158418798bd21c4a31636fa8b62ec0c80a015a8073e9ef932d"
     }
   },
   "web": {
-    "tag": "main-3effc85",
-    "digest": "sha256:820bf089d05f074e1e00cab85df61730161bf96c170f4b9a4cd67b31a231f3ab",
+    "tag": "main-62f3595",
+    "digest": "sha256:8acdf3c7fad6873d5f9e3f02a3d7873b604e2332bbffcf91c4de4cbe6122cdb5",
     "platforms": {
-      "amd64": "sha256:820bf089d05f074e1e00cab85df61730161bf96c170f4b9a4cd67b31a231f3ab",
-      "arm64": "sha256:bc7616d75d79b12626f82a5d1c6f4a9da69671567576244b7fd7a047394bfec3"
+      "amd64": "sha256:8acdf3c7fad6873d5f9e3f02a3d7873b604e2332bbffcf91c4de4cbe6122cdb5",
+      "arm64": "sha256:38071ea34dcf15d37a1b7afa37e19b34cc695706609d3a0431fd810f7376b62e"
     }
   }
 }

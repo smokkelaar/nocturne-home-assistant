@@ -1,3 +1,7 @@
+## Unreleased source candidate
+
+Personal 0.4.3; source `71a43e8ffea1ef8029b58ae31bead2c17c47bd7c`; Daily base `62f35954e0387df9dcef581846d3c5a26facb4e7`.
+
 ## 1.0.127401
 
 - New 1.x distribution: prebuilt GitHub/GHCR images for AMD64 and ARM64. HAOS downloads the tested image; no local compilation.
