@@ -2,27 +2,79 @@
   "format": 1,
   "channel": "official",
   "package": "nocturne_local",
-  "version": "1.0.124301",
+  "version": "1.0.126501",
   "repository": "smokkelaar/nocturne-home-assistant",
-  "wrapper_commit": "299e669a6c7590121b84d13f3d4522c3f401d2e0",
-  "recipe": "5679436b8619bba3ca61aedfee488d45c21fd5ef1b7ac4ba5f0f1fd800580d99",
+  "wrapper_commit": "fd3c67ff3e319d499cc32a3f2fb3695bf5c9722f",
+  "recipe": "db4b453532399ba60a2fd0d82894354c10bde8ae21e5646c049a27f6177dea9f",
   "source_repository": "nightscout/nocturne",
-  "source_commit": "390a17ad53ee3926f0e93f1286667a94a494609c",
+  "source_commit": "1f5c315e4c4a907aec9e4a495bce621e86f70bfb",
   "architectures": [
     "amd64",
     "arm64"
   ],
   "runtime_pins": {
     "amd64": {
-      "api": "sha256:f91c14889f373ee381177b9d740d85fc3f91863613255b558dcab5bcf0984e31",
-      "web": "sha256:af7a025dd28d4350887e62455a3532be0f030fb4d7ecaaede6988daae553e2eb"
+      "api": "sha256:604a891c4c446e6ce8a3bf50fcc989950875b05c9b160b3588e90375a65135a4",
+      "web": "sha256:820bf089d05f074e1e00cab85df61730161bf96c170f4b9a4cd67b31a231f3ab"
     },
     "arm64": {
-      "api": "sha256:fdee9a0ccba9cfe8e4e5af2bd0682bcbca84e3f25d5364a9cf876866aaf35a68",
-      "web": "sha256:d088ea04d3756f1f58b9aa7c58162a39c63c6d7ed1efecdf6ddee0e835fb2558"
+      "api": "sha256:213b28329bc4f53468b1f7ac674d400057f339af18fa8f69f51eabbd99cbd316",
+      "web": "sha256:bc7616d75d79b12626f82a5d1c6f4a9da69671567576244b7fd7a047394bfec3"
     }
   },
   "config": {
+    "name": "Nocturne Official Release",
+    "version": "1.0.126501",
+    "slug": "nocturne_local",
+    "description": "Vooraf gebouwd 1.x \u00b7 AMD64/ARM64 \u00b7 0.4.0 \u00b7 HA wrapper 0.1.13. Experimental; not for clinical use.",
+    "url": "https://github.com/smokkelaar/nocturne-home-assistant",
+    "arch": [
+      "amd64",
+      "aarch64"
+    ],
+    "startup": "application",
+    "boot": "manual",
+    "init": false,
+    "timeout": 120,
+    "ingress": true,
+    "ingress_port": 8099,
+    "panel_icon": "mdi:heart-pulse",
+    "panel_title": "Nocturne Official",
+    "panel_admin": true,
+    "ports": {
+      "8448/tcp": 8448
+    },
+    "ports_description": {
+      "8448/tcp": "Nocturne HTTPS - alleen lokaal gebruiken; extra toegangscode staat in de HA-webinterface"
+    },
+    "map": [
+      {
+        "type": "ssl",
+        "read_only": true
+      }
+    ],
+    "backup": "cold",
+    "options": {
+      "public_url": "https://homeassistant.local:8448",
+      "certificate": "",
+      "private_key": "",
+      "gateway_auth": true,
+      "skip_gateway_check": false,
+      "maintenance_enabled": false,
+      "maintenance_password": ""
+    },
+    "schema": {
+      "public_url": "url",
+      "certificate": "str",
+      "private_key": "str",
+      "gateway_auth": "bool",
+      "skip_gateway_check": "bool",
+      "maintenance_enabled": "bool",
+      "maintenance_password": "password"
+    },
+    "image": "ghcr.io/smokkelaar/nocturne-home-assistant/nocturne-official-{arch}"
+  },
+  "previous_config": {
     "name": "Nocturne Official Release",
     "version": "1.0.124301",
     "slug": "nocturne_local",
@@ -74,60 +126,8 @@
     },
     "image": "ghcr.io/smokkelaar/nocturne-home-assistant/nocturne-official-{arch}"
   },
-  "previous_config": {
-    "name": "Nocturne Official Release",
-    "version": "1.0.123601",
-    "slug": "nocturne_local",
-    "description": "Vooraf gebouwd 1.x \u00b7 AMD64/ARM64 \u00b7 0.3.4 \u00b7 HA wrapper 0.1.13. Experimental; not for clinical use.",
-    "url": "https://github.com/smokkelaar/nocturne-home-assistant",
-    "arch": [
-      "amd64",
-      "aarch64"
-    ],
-    "startup": "application",
-    "boot": "manual",
-    "init": false,
-    "timeout": 120,
-    "ingress": true,
-    "ingress_port": 8099,
-    "panel_icon": "mdi:heart-pulse",
-    "panel_title": "Nocturne Official",
-    "panel_admin": true,
-    "ports": {
-      "8448/tcp": 8448
-    },
-    "ports_description": {
-      "8448/tcp": "Nocturne HTTPS - alleen lokaal gebruiken; extra toegangscode staat in de HA-webinterface"
-    },
-    "map": [
-      {
-        "type": "ssl",
-        "read_only": true
-      }
-    ],
-    "backup": "cold",
-    "options": {
-      "public_url": "https://homeassistant.local:8448",
-      "certificate": "",
-      "private_key": "",
-      "gateway_auth": true,
-      "skip_gateway_check": false,
-      "maintenance_enabled": false,
-      "maintenance_password": ""
-    },
-    "schema": {
-      "public_url": "url",
-      "certificate": "str",
-      "private_key": "str",
-      "gateway_auth": "bool",
-      "skip_gateway_check": "bool",
-      "maintenance_enabled": "bool",
-      "maintenance_password": "password"
-    },
-    "image": "ghcr.io/smokkelaar/nocturne-home-assistant/nocturne-official-{arch}"
-  },
   "digests": {
-    "amd64": "sha256:b0b878b7df8f002d60300e1b8004e754c1e0a8b24f5bca7bb90f0f3f514ce86e",
-    "aarch64": "sha256:8c90c0e92ceb6b50a3d0bf51d489473db5212f6f0fd83d64ac47f0728fcad9ae"
+    "amd64": "sha256:108327d6e06424a89a11d238b1b1ad96ffb06ba074debce628f4be04ff6b6364",
+    "aarch64": "sha256:14c5b490d7aba85c25d11fbf59f349c6fe459991963af03c2f1cc05448e2d302"
   }
 }
