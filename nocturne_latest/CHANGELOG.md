@@ -1,7 +1,9 @@
-## Unreleased source candidate
+## 1.0.127401
 
-- Latest source prepared: `3effc85745cbb8b9b7d49b0bc715d990a03fe0a5`. The existing published image remains advertised until registry promotion.
+- New 1.x distribution: prebuilt GitHub/GHCR images for AMD64 and ARM64. HAOS downloads the tested image; no local compilation.
+- Existing app identity, options, private data and Nocturne source remain intact.
 
+- Latest source prepared: `3effc85745cbb8b9b7d49b0bc715d990a03fe0a5`. 
 ## 1.0.125701
 
 - New 1.x distribution: prebuilt GitHub/GHCR images for AMD64 and ARM64. HAOS downloads the tested image; no local compilation.
