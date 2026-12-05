@@ -1,7 +1,7 @@
 # API and frontend are paired by upstream.json and pinned by OCI digest.
-FROM ghcr.io/nightscout/nocturne/nocturne-web@sha256:29f8e37ef18adca41d4f10936fac0c0ed804a2bb5c187e7a0331135d92fb2736 AS web
+FROM ghcr.io/nightscout/nocturne/nocturne-web@sha256:dabfbbabf910e8e0c2f230c19f5516b079de3e760d2ccb814d7cbcfd5c1a5b18 AS web
 FROM node:24.18.0-bookworm-slim@sha256:6f7b03f7c2c8e2e784dcf9295400527b9b1270fd37b7e9a7285cf83b6951452d AS node
-FROM ghcr.io/nightscout/nocturne/nocturne-api@sha256:e5e5fb8b0d5d2a238212219e1fb2057e07fa100b8c9739407575f1d8c0a0a59b
+FROM ghcr.io/nightscout/nocturne/nocturne-api@sha256:8f9388546edeb0f2f1dd83bfee7aeb3fc46e607a9ceec3ba395f6c96787ed001
 
 USER root
 ARG BUILD_VERSION=1.0.124301
