@@ -11,7 +11,7 @@ ENV CI=true DOTNET_CLI_TELEMETRY_OPTOUT=1 NODE_OPTIONS=--max-old-space-size=6144
 RUN printf '\n=== Nocturne build phase 1/7: install build tools ===\n' \
     && apt-get update && apt-get install -y --no-install-recommends build-essential pkg-config libssl-dev ca-certificates \
     && npm install -g pnpm@11.5.0
-ADD --checksum=sha256:63007d18844cb86fe1996924e32191e7103448e04b394810296a22eec50a8ab7 https://codeload.github.com/smokkelaar/nocturne-personal/tar.gz/fc7bdbca9ce961fb133a1f1cca84768d6cbd8507 /tmp/source.tar.gz
+ADD --checksum=sha256:7e2e4efb7caeea67a4777d3c313a9f36f72c442d85381cce465a9f90753e700d https://codeload.github.com/smokkelaar/nocturne-personal/tar.gz/716f1ed7df94830b08a6b9846ef72d4c00ab3f22 /tmp/source.tar.gz
 RUN printf '\n=== Nocturne build phase 2/7: verify and unpack source ===\n' \
     && mkdir /src && tar -xzf /tmp/source.tar.gz --strip-components=1 -C /src
 ADD --keep-git-dir=false https://github.com/ryceg/water-ui.git#8acf0dd2dc9a521bc571bada8f5c00880fb76a70 /src/src/Web/vendor/water-ui
@@ -42,7 +42,7 @@ RUN mkdir -p /out/web/packages/app /out/web/packages/bridge \
     && cp packages/bridge/package.json /out/web/packages/bridge/ \
     && cp -r packages/bridge/dist /out/web/packages/bridge/
 # Use the matching approved Daily runtime/OS; replace its application with our source build.
-FROM ghcr.io/nightscout/nocturne/nocturne-api@sha256:561e50e05b3f658e4713ce030a9bdc61cce7bda7e9861ea08a7849fcb8e1d341
+FROM ghcr.io/nightscout/nocturne/nocturne-api@sha256:46bd907f00b4196e9cd4826f588820205f7573cc560be43b52cf824039e0449b
 USER root
 COPY --from=source /out/api/ /app/
 COPY --from=source /out/api-build-date /opt/nocturne-ha/api-build-date
