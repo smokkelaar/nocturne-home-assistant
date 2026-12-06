@@ -1,3 +1,3 @@
 # Nocturne Test C
 
-Personal 0.4.4, exact source `787bcb3389ea17d752c700aaf6f3bd65ebf0ca2e`, based on official Nocturne main `ed48fcf59a7a72ff27a1f388979281a547e1a89a`. Default host port 8453, separate data and cookies.
+Personal 0.4.5, exact source `333b8e85b89ae4f7ee6b1b05a59b8e936f8ce90d`, based on official Nocturne main `58d7e14d69ace3ee68ba0ceb1abdabea4b072232`. Default host port 8453, separate data and cookies.
