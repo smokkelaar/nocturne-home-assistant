@@ -1,7 +1,9 @@
-## Unreleased source candidate
+## 1.0.128801
+
+- New 1.x distribution: prebuilt GitHub/GHCR images for AMD64 and ARM64. HAOS downloads the tested image; no local compilation.
+- Existing app identity, options, private data and Nocturne source remain intact.
 
 Personal 0.4.4; source `787bcb3389ea17d752c700aaf6f3bd65ebf0ca2e`; Daily base `ed48fcf59a7a72ff27a1f388979281a547e1a89a`.
-
 ## 1.0.128001
 
 - New 1.x distribution: prebuilt GitHub/GHCR images for AMD64 and ARM64. HAOS downloads the tested image; no local compilation.
