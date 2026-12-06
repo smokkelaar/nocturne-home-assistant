@@ -1,33 +1,33 @@
 {
   "channel": "personal",
   "repository": "smokkelaar/nocturne-personal",
-  "version": "0.4.3",
-  "commit": "71a43e8ffea1ef8029b58ae31bead2c17c47bd7c",
-  "commit_at": "2026-12-05T17:00:32Z",
+  "version": "0.4.4",
+  "commit": "787bcb3389ea17d752c700aaf6f3bd65ebf0ca2e",
+  "commit_at": "2026-12-06T10:11:00Z",
   "upstream": {
     "channel": "main",
-    "commit": "62f35954e0387df9dcef581846d3c5a26facb4e7",
-    "workflow_run": 47532486521,
-    "commit_at": "2026-12-05T14:47:14Z",
-    "published_at": "2026-12-05T14:47:18Z",
+    "commit": "ed48fcf59a7a72ff27a1f388979281a547e1a89a",
+    "workflow_run": 47632858661,
+    "commit_at": "2026-12-06T09:23:26Z",
+    "published_at": "2026-12-06T09:23:29Z",
     "api": {
-      "tag": "main-62f3595",
-      "digest": "sha256:182b8d4b5099f38d603da67cfb16d92339c3ec8f365927614606237daa3c3907",
+      "tag": "main-ed48fcf",
+      "digest": "sha256:6756af534a99a55fa83f134009f68eae3abd3b779ea995dede67db236247876c",
       "platforms": {
-        "amd64": "sha256:182b8d4b5099f38d603da67cfb16d92339c3ec8f365927614606237daa3c3907",
-        "arm64": "sha256:6de3d862f6d448158418798bd21c4a31636fa8b62ec0c80a015a8073e9ef932d"
+        "amd64": "sha256:6756af534a99a55fa83f134009f68eae3abd3b779ea995dede67db236247876c",
+        "arm64": "sha256:d16068c5eb3942446fe0b542266b2fc87811f3aa7eb177e2d2078d4fbc413b76"
       }
     },
     "web": {
-      "tag": "main-62f3595",
-      "digest": "sha256:8acdf3c7fad6873d5f9e3f02a3d7873b604e2332bbffcf91c4de4cbe6122cdb5",
+      "tag": "main-ed48fcf",
+      "digest": "sha256:32f752c47105bf716b5d057723affd2bff0ebd07ffbe5d5eb46075a18d8c2c67",
       "platforms": {
-        "amd64": "sha256:8acdf3c7fad6873d5f9e3f02a3d7873b604e2332bbffcf91c4de4cbe6122cdb5",
-        "arm64": "sha256:38071ea34dcf15d37a1b7afa37e19b34cc695706609d3a0431fd810f7376b62e"
+        "amd64": "sha256:32f752c47105bf716b5d057723affd2bff0ebd07ffbe5d5eb46075a18d8c2c67",
+        "arm64": "sha256:e3bc72f1312175b7822c5848654a3ee5596279dae341569bccca38a90ddddb02"
       }
     }
   },
-  "archive_sha256": "93d97be6cceb239aaf2505e4cba943e92d1d63fdf848360e9868cde679a3b842",
+  "archive_sha256": "16c38b87ac7d55518290e76018dbda8ce82814be5f7c3bc96b4221b95ab141ca",
   "submodules": [
     {
       "path": "src/Web/vendor/water-ui",
