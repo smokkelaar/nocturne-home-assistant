@@ -2,25 +2,77 @@
   "format": 1,
   "channel": "personal",
   "package": "nocturne_personal",
-  "version": "1.0.128801",
+  "version": "1.0.129501",
   "repository": "smokkelaar/nocturne-home-assistant",
-  "wrapper_commit": "919ccab945bb69e1d382bfef9987663076ea85cf",
-  "recipe": "84980a75ac2438d689f1252df44244aaf81e8ea234f66aee419d624bf0354b73",
+  "wrapper_commit": "48938a49beaef814fb1037f4a7d418e77b9267f0",
+  "recipe": "9062479dfbd886fe0b6a633d070efd95dc021029f92b8d515d19aabcc87d312d",
   "source_repository": "smokkelaar/nocturne-personal",
-  "source_commit": "787bcb3389ea17d752c700aaf6f3bd65ebf0ca2e",
+  "source_commit": "333b8e85b89ae4f7ee6b1b05a59b8e936f8ce90d",
   "architectures": [
     "amd64",
     "arm64"
   ],
   "runtime_pins": {
     "amd64": {
-      "api": "sha256:6756af534a99a55fa83f134009f68eae3abd3b779ea995dede67db236247876c"
+      "api": "sha256:ff9dd9b881dab42e7155167d49e1878214290fada939e3139a5e57e6f786f1c3"
     },
     "arm64": {
-      "api": "sha256:d16068c5eb3942446fe0b542266b2fc87811f3aa7eb177e2d2078d4fbc413b76"
+      "api": "sha256:3d8d00a06efeec16953c22343b6d9db37279616752e27fa58aea60b45ac7a02f"
     }
   },
   "config": {
+    "name": "Nocturne Personal Release",
+    "version": "1.0.129501",
+    "slug": "nocturne_personal",
+    "description": "Vooraf gebouwd 1.x \u00b7 AMD64/ARM64 \u00b7 Personal 0.4.5 \u00b7 HA wrapper 0.1.13. Experimental; not for clinical use.",
+    "url": "https://github.com/smokkelaar/nocturne-home-assistant",
+    "arch": [
+      "amd64",
+      "aarch64"
+    ],
+    "startup": "application",
+    "boot": "manual",
+    "init": false,
+    "timeout": 120,
+    "ingress": true,
+    "ingress_port": 8099,
+    "panel_icon": "mdi:heart-pulse",
+    "panel_title": "Nocturne Personal",
+    "panel_admin": true,
+    "ports": {
+      "8448/tcp": 8450
+    },
+    "ports_description": {
+      "8448/tcp": "Nocturne HTTPS - alleen lokaal gebruiken; extra toegangscode staat in de HA-webinterface"
+    },
+    "map": [
+      {
+        "type": "ssl",
+        "read_only": true
+      }
+    ],
+    "backup": "cold",
+    "options": {
+      "public_url": "https://homeassistant.local:8450",
+      "certificate": "",
+      "private_key": "",
+      "gateway_auth": true,
+      "skip_gateway_check": false,
+      "maintenance_enabled": false,
+      "maintenance_password": ""
+    },
+    "schema": {
+      "public_url": "url",
+      "certificate": "str",
+      "private_key": "str",
+      "gateway_auth": "bool",
+      "skip_gateway_check": "bool",
+      "maintenance_enabled": "bool",
+      "maintenance_password": "password"
+    },
+    "image": "ghcr.io/smokkelaar/nocturne-home-assistant/nocturne-personal-{arch}"
+  },
+  "previous_config": {
     "name": "Nocturne Personal Release",
     "version": "1.0.128801",
     "slug": "nocturne_personal",
@@ -72,60 +124,8 @@
     },
     "image": "ghcr.io/smokkelaar/nocturne-home-assistant/nocturne-personal-{arch}"
   },
-  "previous_config": {
-    "name": "Nocturne Personal Release",
-    "version": "1.0.128001",
-    "slug": "nocturne_personal",
-    "description": "Vooraf gebouwd 1.x \u00b7 AMD64/ARM64 \u00b7 Personal 0.4.3 \u00b7 HA wrapper 0.1.13. Experimental; not for clinical use.",
-    "url": "https://github.com/smokkelaar/nocturne-home-assistant",
-    "arch": [
-      "amd64",
-      "aarch64"
-    ],
-    "startup": "application",
-    "boot": "manual",
-    "init": false,
-    "timeout": 120,
-    "ingress": true,
-    "ingress_port": 8099,
-    "panel_icon": "mdi:heart-pulse",
-    "panel_title": "Nocturne Personal",
-    "panel_admin": true,
-    "ports": {
-      "8448/tcp": 8450
-    },
-    "ports_description": {
-      "8448/tcp": "Nocturne HTTPS - alleen lokaal gebruiken; extra toegangscode staat in de HA-webinterface"
-    },
-    "map": [
-      {
-        "type": "ssl",
-        "read_only": true
-      }
-    ],
-    "backup": "cold",
-    "options": {
-      "public_url": "https://homeassistant.local:8450",
-      "certificate": "",
-      "private_key": "",
-      "gateway_auth": true,
-      "skip_gateway_check": false,
-      "maintenance_enabled": false,
-      "maintenance_password": ""
-    },
-    "schema": {
-      "public_url": "url",
-      "certificate": "str",
-      "private_key": "str",
-      "gateway_auth": "bool",
-      "skip_gateway_check": "bool",
-      "maintenance_enabled": "bool",
-      "maintenance_password": "password"
-    },
-    "image": "ghcr.io/smokkelaar/nocturne-home-assistant/nocturne-personal-{arch}"
-  },
   "digests": {
-    "amd64": "sha256:160bf050caa15581817faf1d272a372950874361cb3369461502d3501883a035",
-    "aarch64": "sha256:0bd5e6b499811cdaf13ef14a48fdee54fa1b0256603dad202406965745c04c12"
+    "amd64": "sha256:7d8ebcbe78b0e0a21da43dd617c22c116dd9c2f363e13d58c680e98f2588f8b1",
+    "aarch64": "sha256:9763e0b3d2e4f34010ff78060ddea6f4c35f71d768da9c18c14b05957cd9bb59"
   }
 }
