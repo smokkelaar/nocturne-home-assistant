@@ -1,5 +1,7 @@
 # Nocturne for Home Assistant
 
+> **Questions about this repository?** Join [Server of Smokkelaar](https://discord.gg/XTkCwmTa97) and use `#home-assistant`. Dutch and English are welcome.
+
 **[Testoverzicht](TESTOVERZICHT.md):** wat er op Personal en Test A/B/C staat en wat nog getest moet worden.
 
 [Current main synchronization, source versions and publication metadata](docs/VERSIES.md).
