@@ -13,6 +13,8 @@ from versioning import publication_mode, published_number, next_package
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = 'smokkelaar/nocturne-personal'
+# Microsoft ASP.NET 11.0.1 multi-platform index, for source builds on the approved 11.0.0 base.
+SERVICED_ASPNET = 'mcr.microsoft.com/dotnet/aspnet@sha256:ec42ae2b180bd5ac1bb71d9aa746edacde13428a75ebc4d859917742a63edc30'
 SDK = 'mcr.microsoft.com/dotnet/sdk@sha256:7913685c883a29dd8ba79da96172f5c6b29ed9be706ebe95935e3ef45f19c9c1'
 RUST = 'rust@sha256:b36c246742b4d323472588f789601be34eb4af053255e2af53969078ee8dcec7'
 COMMON = ('build/check_web.mjs', 'build/prepare_web.py', 'build/check_cookies.conf',
@@ -252,9 +254,27 @@ def files(lock, delivery, maintenance=True):
     tail = replace_once(tail, 'COPY --from=web /app/ /opt/nocturne-web/',
                         'COPY --from=source /out/web/ /opt/nocturne-web/')
     tail = replace_once(tail, 'USER root\nARG BUILD_VERSION=', 'USER root\nCOPY --from=source /out/api/ /app/\nCOPY --from=source /out/api-build-date /opt/nocturne-ha/api-build-date\nCOPY --from=source /src/crates/target/release/libnocturne_alerts.so /app/libnocturne_alerts.so\n# The alerts resolver probes runtimes/<rid>/native before /app, and the base image holds an older library there.\nCOPY --from=source /src/crates/target/release/libnocturne_alerts.so /app/runtimes/linux-x64/native/libnocturne_alerts.so\nCOPY --from=source /src/crates/target/release/libnocturne_alerts.so /app/runtimes/linux-arm64/native/libnocturne_alerts.so\nARG BUILD_VERSION=')
+    # Keep the approved base OS/source. Replace only the superseded runtime, and
+    # never downgrade if a later approved base already contains a serviced one.
+    servicing = r'''USER root
+RUN --mount=type=bind,from=serviced-dotnet,source=/usr/share/dotnet,target=/mnt/serviced-dotnet \
+    set -eu; \
+    serviced() { awk '$1 == "Microsoft.NETCore.App" && $2 ~ /^11[.]0[.][1-9][0-9]*$/ { core=1 } $1 == "Microsoft.AspNetCore.App" && $2 ~ /^11[.]0[.][1-9][0-9]*$/ { aspnet=1 } END { exit !(core && aspnet) }'; }; \
+    runtimes=$(dotnet --list-runtimes); \
+    if ! printf '%s\n' "$runtimes" | serviced; then \
+        printf '%s\n' "$runtimes" | grep -Eq '^Microsoft[.]NETCore[.]App 11[.]0[.]0 '; \
+        rm -rf /usr/share/dotnet; \
+        mkdir -p /usr/share/dotnet; \
+        cp -a /mnt/serviced-dotnet/. /usr/share/dotnet/; \
+    fi; \
+    dotnet --list-runtimes | serviced
+'''
+    source_copy = 'COPY --from=source /out/api/ /app/'
+    tail = replace_once(tail, 'USER root\n' + source_copy, servicing + source_copy)
     generated['Dockerfile'] = f'''# Both API and web are compiled from the same checksum-verified Personal source.
 {node}
 FROM {RUST} AS rust
+FROM {SERVICED_ASPNET} AS serviced-dotnet
 FROM {SDK} AS source
 ARG DOTNET_RID=linux-x64
 COPY --from=node /usr/local/ /usr/local/

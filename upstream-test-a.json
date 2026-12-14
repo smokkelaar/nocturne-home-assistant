@@ -2,8 +2,8 @@
   "channel": "personal",
   "repository": "smokkelaar/nocturne-personal",
   "version": "0.4.5",
-  "commit": "333b8e85b89ae4f7ee6b1b05a59b8e936f8ce90d",
-  "commit_at": "2026-12-06T14:22:47Z",
+  "commit": "934f7dfd5907b1c870df93663429f237fc660fd9",
+  "commit_at": "2026-12-14T13:33:14Z",
   "upstream": {
     "channel": "main",
     "commit": "58d7e14d69ace3ee68ba0ceb1abdabea4b072232",
@@ -27,7 +27,7 @@
       }
     }
   },
-  "archive_sha256": "cfac33dcf06079398cec73e99b3bcbcbef62d9a4f7ecacd12bd89b9925069d6a",
+  "archive_sha256": "9917a75ac51941fa0a6211c2ad68d5260da29572141a14b70bd24c9d9d128e57",
   "submodules": [
     {
       "path": "src/Web/vendor/water-ui",
