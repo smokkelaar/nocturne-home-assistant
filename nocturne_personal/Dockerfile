@@ -1,6 +1,7 @@
 # Both API and web are compiled from the same checksum-verified Personal source.
 FROM node:24.18.0-bookworm-slim@sha256:6f7b03f7c2c8e2e784dcf9295400527b9b1270fd37b7e9a7285cf83b6951452d AS node
 FROM rust@sha256:b36c246742b4d323472588f789601be34eb4af053255e2af53969078ee8dcec7 AS rust
+FROM mcr.microsoft.com/dotnet/aspnet@sha256:ec42ae2b180bd5ac1bb71d9aa746edacde13428a75ebc4d859917742a63edc30 AS serviced-dotnet
 FROM mcr.microsoft.com/dotnet/sdk@sha256:7913685c883a29dd8ba79da96172f5c6b29ed9be706ebe95935e3ef45f19c9c1 AS source
 ARG DOTNET_RID=linux-x64
 COPY --from=node /usr/local/ /usr/local/
@@ -11,7 +12,7 @@ ENV CI=true DOTNET_CLI_TELEMETRY_OPTOUT=1 NODE_OPTIONS=--max-old-space-size=6144
 RUN printf '\n=== Nocturne build phase 1/7: install build tools ===\n' \
     && apt-get update && apt-get install -y --no-install-recommends build-essential pkg-config libssl-dev ca-certificates \
     && npm install -g pnpm@11.5.0
-ADD --checksum=sha256:cfac33dcf06079398cec73e99b3bcbcbef62d9a4f7ecacd12bd89b9925069d6a https://codeload.github.com/smokkelaar/nocturne-personal/tar.gz/333b8e85b89ae4f7ee6b1b05a59b8e936f8ce90d /tmp/source.tar.gz
+ADD --checksum=sha256:9917a75ac51941fa0a6211c2ad68d5260da29572141a14b70bd24c9d9d128e57 https://codeload.github.com/smokkelaar/nocturne-personal/tar.gz/934f7dfd5907b1c870df93663429f237fc660fd9 /tmp/source.tar.gz
 RUN printf '\n=== Nocturne build phase 2/7: verify and unpack source ===\n' \
     && mkdir /src && tar -xzf /tmp/source.tar.gz --strip-components=1 -C /src
 ADD --keep-git-dir=false https://github.com/ryceg/water-ui.git#8acf0dd2dc9a521bc571bada8f5c00880fb76a70 /src/src/Web/vendor/water-ui
@@ -44,6 +45,17 @@ RUN mkdir -p /out/web/packages/app /out/web/packages/bridge \
 # Use the matching approved Daily runtime/OS; replace its application with our source build.
 FROM ghcr.io/nightscout/nocturne/nocturne-api@sha256:ff9dd9b881dab42e7155167d49e1878214290fada939e3139a5e57e6f786f1c3
 USER root
+RUN --mount=type=bind,from=serviced-dotnet,source=/usr/share/dotnet,target=/mnt/serviced-dotnet \
+    set -eu; \
+    serviced() { awk '$1 == "Microsoft.NETCore.App" && $2 ~ /^11[.]0[.][1-9][0-9]*$/ { core=1 } $1 == "Microsoft.AspNetCore.App" && $2 ~ /^11[.]0[.][1-9][0-9]*$/ { aspnet=1 } END { exit !(core && aspnet) }'; }; \
+    runtimes=$(dotnet --list-runtimes); \
+    if ! printf '%s\n' "$runtimes" | serviced; then \
+        printf '%s\n' "$runtimes" | grep -Eq '^Microsoft[.]NETCore[.]App 11[.]0[.]0 '; \
+        rm -rf /usr/share/dotnet; \
+        mkdir -p /usr/share/dotnet; \
+        cp -a /mnt/serviced-dotnet/. /usr/share/dotnet/; \
+    fi; \
+    dotnet --list-runtimes | serviced
 COPY --from=source /out/api/ /app/
 COPY --from=source /out/api-build-date /opt/nocturne-ha/api-build-date
 COPY --from=source /src/crates/target/release/libnocturne_alerts.so /app/libnocturne_alerts.so
