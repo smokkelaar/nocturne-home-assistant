@@ -2,12 +2,12 @@
   "format": 1,
   "channel": "personal",
   "package": "nocturne_personal",
-  "version": "1.0.129501",
+  "version": "1.0.132901",
   "repository": "smokkelaar/nocturne-home-assistant",
-  "wrapper_commit": "48938a49beaef814fb1037f4a7d418e77b9267f0",
-  "recipe": "9062479dfbd886fe0b6a633d070efd95dc021029f92b8d515d19aabcc87d312d",
+  "wrapper_commit": "c124dae6870bba1fc7a57627b51e90562998f088",
+  "recipe": "06181e9fe013fb49e0d8613cda41e98d3632dab213038e4de015657518238898",
   "source_repository": "smokkelaar/nocturne-personal",
-  "source_commit": "333b8e85b89ae4f7ee6b1b05a59b8e936f8ce90d",
+  "source_commit": "934f7dfd5907b1c870df93663429f237fc660fd9",
   "architectures": [
     "amd64",
     "arm64"
@@ -22,7 +22,7 @@
   },
   "config": {
     "name": "Nocturne Personal Release",
-    "version": "1.0.129501",
+    "version": "1.0.132901",
     "slug": "nocturne_personal",
     "description": "Vooraf gebouwd 1.x \u00b7 AMD64/ARM64 \u00b7 Personal 0.4.5 \u00b7 HA wrapper 0.1.13. Experimental; not for clinical use.",
     "url": "https://github.com/smokkelaar/nocturne-home-assistant",
@@ -74,9 +74,9 @@
   },
   "previous_config": {
     "name": "Nocturne Personal Release",
-    "version": "1.0.128801",
+    "version": "1.0.129501",
     "slug": "nocturne_personal",
-    "description": "Vooraf gebouwd 1.x \u00b7 AMD64/ARM64 \u00b7 Personal 0.4.4 \u00b7 HA wrapper 0.1.13. Experimental; not for clinical use.",
+    "description": "Vooraf gebouwd 1.x \u00b7 AMD64/ARM64 \u00b7 Personal 0.4.5 \u00b7 HA wrapper 0.1.13. Experimental; not for clinical use.",
     "url": "https://github.com/smokkelaar/nocturne-home-assistant",
     "arch": [
       "amd64",
@@ -125,7 +125,7 @@
     "image": "ghcr.io/smokkelaar/nocturne-home-assistant/nocturne-personal-{arch}"
   },
   "digests": {
-    "amd64": "sha256:7d8ebcbe78b0e0a21da43dd617c22c116dd9c2f363e13d58c680e98f2588f8b1",
-    "aarch64": "sha256:9763e0b3d2e4f34010ff78060ddea6f4c35f71d768da9c18c14b05957cd9bb59"
+    "amd64": "sha256:decaef9d8df2cb89ef866515b9487148607b74c938d89b3dbfdda731608820e7",
+    "aarch64": "sha256:2a537cb16c36576fcd5b79df006536341c2df77c2ebc195d0eafdc58c7f1d249"
   }
 }
