@@ -2,10 +2,10 @@
   "format": 1,
   "channel": "latest",
   "package": "nocturne_latest",
-  "version": "1.0.129501",
+  "version": "1.0.136801",
   "repository": "smokkelaar/nocturne-home-assistant",
-  "wrapper_commit": "48938a49beaef814fb1037f4a7d418e77b9267f0",
-  "recipe": "5036ef4bd471fbfff0e58aebb87103555b120abfc91ca019d2b57a095a8d178c",
+  "wrapper_commit": "f0ce8631c553323a8b0083e641c4a47f533f9f1f",
+  "recipe": "e97ec0742abb237d6bc852654a567cdf0c245a7c278ae94a0875fc610d0b395e",
   "source_repository": "nightscout/nocturne",
   "source_commit": "58d7e14d69ace3ee68ba0ceb1abdabea4b072232",
   "architectures": [
@@ -24,7 +24,7 @@
   },
   "config": {
     "name": "Nocturne Latest Release",
-    "version": "1.0.129501",
+    "version": "1.0.136801",
     "slug": "nocturne_latest",
     "description": "Vooraf gebouwd 1.x \u00b7 AMD64/ARM64 \u00b7 Geen release; vastgezette main-snapshot \u00b7 HA wrapper 0.1.13. Experimental; not for clinical use.",
     "url": "https://github.com/smokkelaar/nocturne-home-assistant",
@@ -76,7 +76,7 @@
   },
   "previous_config": {
     "name": "Nocturne Latest Release",
-    "version": "1.0.128801",
+    "version": "1.0.129501",
     "slug": "nocturne_latest",
     "description": "Vooraf gebouwd 1.x \u00b7 AMD64/ARM64 \u00b7 Geen release; vastgezette main-snapshot \u00b7 HA wrapper 0.1.13. Experimental; not for clinical use.",
     "url": "https://github.com/smokkelaar/nocturne-home-assistant",
@@ -127,7 +127,7 @@
     "image": "ghcr.io/smokkelaar/nocturne-home-assistant/nocturne-latest-{arch}"
   },
   "digests": {
-    "amd64": "sha256:7378b9542319adb29f65108bc4c8f5a3cc8456502202a83360ed4012221fcfd7",
-    "aarch64": "sha256:95748e2affa841b454889e3f47c94e123a2a976af7b9b9d1ea78b2ce58012107"
+    "amd64": "sha256:cac6a599d53741a68a0220da6957517ef988b1376d828084813a8433df3b4c1b",
+    "aarch64": "sha256:08e1e8b973f4f0d168db2290da84f9d798bef41729b7b7fa771adf1bd1e49fe0"
   }
 }

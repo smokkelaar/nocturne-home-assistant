@@ -2,12 +2,12 @@
   "format": 1,
   "channel": "test-c",
   "package": "nocturne_test_c",
-  "version": "1.0.129501",
+  "version": "1.0.136801",
   "repository": "smokkelaar/nocturne-home-assistant",
-  "wrapper_commit": "48938a49beaef814fb1037f4a7d418e77b9267f0",
-  "recipe": "0af7dd11811e7a5ec4504e6ca1dc067ffee755397ea4903f9c3a41eb8dfcf508",
+  "wrapper_commit": "f0ce8631c553323a8b0083e641c4a47f533f9f1f",
+  "recipe": "320fcb170bea45dbe16b7da2cd77c4fad4df361cf585e55461bfce0b07263210",
   "source_repository": "smokkelaar/nocturne-personal",
-  "source_commit": "333b8e85b89ae4f7ee6b1b05a59b8e936f8ce90d",
+  "source_commit": "934f7dfd5907b1c870df93663429f237fc660fd9",
   "architectures": [
     "amd64",
     "arm64"
@@ -22,7 +22,7 @@
   },
   "config": {
     "name": "Nocturne Test C",
-    "version": "1.0.129501",
+    "version": "1.0.136801",
     "slug": "nocturne_test_c",
     "description": "Vooraf gebouwd 1.x \u00b7 AMD64/ARM64 \u00b7 Personal 0.4.5 \u00b7 HA wrapper 0.1.13. Experimental; not for clinical use.",
     "url": "https://github.com/smokkelaar/nocturne-home-assistant",
@@ -74,9 +74,9 @@
   },
   "previous_config": {
     "name": "Nocturne Test C",
-    "version": "1.0.128801",
+    "version": "1.0.129501",
     "slug": "nocturne_test_c",
-    "description": "Vooraf gebouwd 1.x \u00b7 AMD64/ARM64 \u00b7 Personal 0.4.4 \u00b7 HA wrapper 0.1.13. Experimental; not for clinical use.",
+    "description": "Vooraf gebouwd 1.x \u00b7 AMD64/ARM64 \u00b7 Personal 0.4.5 \u00b7 HA wrapper 0.1.13. Experimental; not for clinical use.",
     "url": "https://github.com/smokkelaar/nocturne-home-assistant",
     "arch": [
       "amd64",
@@ -125,7 +125,7 @@
     "image": "ghcr.io/smokkelaar/nocturne-home-assistant/nocturne-test-c-{arch}"
   },
   "digests": {
-    "amd64": "sha256:ecded915a12618c3fdb7eb88d3f5cd100615e46cef33517e983eb312f43e85c8",
-    "aarch64": "sha256:1475e4d27b7b471d3fd0b155b27e515400b3dae706c37b32e4470b24aaefe172"
+    "amd64": "sha256:dab04a31ac2f6d64fa3a5ae405155fc8ddbac39227fe5ddccc95406f3c26f334",
+    "aarch64": "sha256:f4a6dcc74f90b37c8cb64812d610db100819ff756d29e4276ec9b927c09b1844"
   }
 }
