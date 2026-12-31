@@ -2,6 +2,7 @@
 import importlib.util
 import json
 from pathlib import Path
+import re
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -20,6 +21,20 @@ def settings(channel):
 
 
 class BuildMetadataTests(unittest.TestCase):
+    def test_all_channels_pin_a_node_runtime_supported_by_nocturne_v050(self):
+        pins = set()
+        for channel in CHANNELS:
+            with self.subTest(channel=channel):
+                dockerfile = (ROOT / channel / 'Dockerfile').read_text()
+                match = re.search(r'^FROM node:(\d+)\.(\d+)\.(\d+)-(?:bookworm|trixie)-slim@sha256:([a-f0-9]{64}) AS node$',
+                                  dockerfile, re.MULTILINE)
+                self.assertIsNotNone(match)
+                version = tuple(map(int, match.groups()[:3]))
+                self.assertTrue((version[0] == 24 and version >= (24, 22, 1))
+                                or version >= (26, 12, 1))
+                pins.add(match.group(0))
+        self.assertEqual(1, len(pins))
+
     def test_smoke_probe_reports_only_safe_failure_markers(self):
         spec = importlib.util.spec_from_file_location('smoke_probe', ROOT / 'tools/smoke.py')
         smoke = importlib.util.module_from_spec(spec)
