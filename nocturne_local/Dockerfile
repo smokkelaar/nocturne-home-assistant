@@ -4,7 +4,7 @@ FROM node:24.18.0-bookworm-slim@sha256:6f7b03f7c2c8e2e784dcf9295400527b9b1270fd3
 FROM ghcr.io/nightscout/nocturne/nocturne-api@sha256:e4223ba96c1c2ff1b5afb6c31a761b12308f27af30e43ad578804aa4d3f58430
 
 USER root
-ARG BUILD_VERSION=1.0.130901
+ARG BUILD_VERSION=1.0.136801
 ARG BUILD_ARCH=amd64
 LABEL io.hass.version="${BUILD_VERSION}" io.hass.type="app" io.hass.arch="${BUILD_ARCH}" \
       org.opencontainers.image.title="Nocturne Official Release - Home Assistant app" \
