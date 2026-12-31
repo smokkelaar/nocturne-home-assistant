@@ -89,6 +89,7 @@ class SecurityTests(unittest.TestCase):
         api, web = settings.service_environments(self.options, self.passwords)
         self.assertEqual('false', api['DemoService__Enabled'])
         self.assertEqual('http://127.0.0.1:8080', api['ASPNETCORE_URLS'])
+        self.assertEqual('127.0.0.1', web['HOST'])
         self.assertEqual('true', web['OTEL_SDK_DISABLED'])
 
     def test_proxy_has_auth_no_access_log_and_canonical_headers(self):
@@ -208,6 +209,27 @@ class WebPreparationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 prepare.prepare_web(root)
             self.assertIn('server.listen(PORT, () => {', (root / 'packages/app/server.js').read_text())
+
+    def test_upstream_host_setting_uses_runtime_loopback(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = self.fixture(directory)
+            server = root / 'packages/app/server.js'
+            original = ('const HOST = process.env.HOST || undefined;\n'
+                        'server.listen(PORT, HOST, () => {\n});\n')
+            server.write_text(original)
+            prepare.prepare_web(root)
+            self.assertEqual(original, server.read_text())
+            self.assertEqual('enableGlobalVirtualStore: false\n',
+                             (root / 'pnpm-workspace.yaml').read_text())
+
+    def test_upstream_host_without_environment_support_fails_closed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = self.fixture(directory)
+            (root / 'packages/app/server.js').write_text('server.listen(PORT, HOST, () => {\n});\n')
+            with self.assertRaises(ValueError):
+                prepare.prepare_web(root)
+            self.assertEqual('enableGlobalVirtualStore: true\n',
+                             (root / 'pnpm-workspace.yaml').read_text())
 
     def test_unexpected_listener_leaves_store_unchanged(self):
         with tempfile.TemporaryDirectory() as directory:
