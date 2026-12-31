@@ -274,14 +274,21 @@ class PersonalTests(unittest.TestCase):
             self.assertEqual([{'path': 'src/Web/vendor/water-ui', 'repository': 'ryceg/water-ui', 'commit': 'b' * 40}],
                              updater.source_submodules('c' * 40))
 
-    def test_personal_recipe_adds_its_pinned_submodules(self):
+    def test_personal_recipe_adds_only_its_pinned_submodules(self):
         lock = json.loads((ROOT / 'upstream-personal.json').read_text())
         recipe = (self.directory / 'Dockerfile').read_text()
-        self.assertTrue(lock.get('submodules'))
-        for module in lock['submodules']:
+        modules = lock.get('submodules', [])
+        if not modules:
+            self.assertNotIn('ADD --keep-git-dir=false https://github.com/', recipe)
+        for module in modules:
             add = f"https://github.com/{module['repository']}.git#{module['commit']} /src/{module['path']}"
             self.assertLess(recipe.index('tar -xzf /tmp/source.tar.gz'), recipe.index(add))
             self.assertLess(recipe.index(add), recipe.index('pnpm install --frozen-lockfile'))
+
+    def test_personal_recipe_without_submodules_needs_no_extra_source(self):
+        lock = {key: value for key, value in self.lock.items() if key != 'submodules'}
+        recipe = updater.files(lock, self.config['version'])['Dockerfile'].decode()
+        self.assertNotIn('ADD --keep-git-dir=false https://github.com/', recipe)
 
     def test_test_a_recipe_adds_water_ui_after_unpacking_the_source(self):
         recipe = (ROOT / 'nocturne_test_a/Dockerfile').read_text()
