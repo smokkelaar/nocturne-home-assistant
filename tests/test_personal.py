@@ -112,6 +112,8 @@ class PersonalTests(unittest.TestCase):
         self.assertNotIn('keeps the update dialog at 0%', docs)
         for phase in range(1, 8):
             self.assertIn(f'Nocturne build phase {phase}/7:', dockerfile)
+        # Upstream server.js imports sibling server modules at runtime.
+        self.assertIn('packages/app/server*.js /out/web/packages/app/', dockerfile)
 
     def test_three_distinct_data_and_network_identities(self):
         all_configs = [json.loads((ROOT / package / 'config.json').read_text())
