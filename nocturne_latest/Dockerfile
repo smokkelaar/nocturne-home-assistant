@@ -1,6 +1,6 @@
 # API and frontend are paired by upstream-latest.json and pinned by OCI digest.
 FROM ghcr.io/nightscout/nocturne/nocturne-web@sha256:56d47957aeeef250e689521fcb81db499614c02694d4d1734ffc58f731bff1f4 AS web
-FROM node:24.18.0-bookworm-slim@sha256:6f7b03f7c2c8e2e784dcf9295400527b9b1270fd37b7e9a7285cf83b6951452d AS node
+FROM node:24.22.1-bookworm-slim@sha256:be8204d4bd327363357f532187b752ff62759c31bedf98e9e18fc08c9cbd605c AS node
 FROM ghcr.io/nightscout/nocturne/nocturne-api@sha256:ff9dd9b881dab42e7155167d49e1878214290fada939e3139a5e57e6f786f1c3
 
 USER root
