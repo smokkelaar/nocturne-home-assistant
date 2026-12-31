@@ -104,7 +104,7 @@ def service_environments(options, passwords, timezone='Europe/Amsterdam'):
     for name, role in [('nocturne-postgres', 'app'), ('nocturne-postgres-migrator', 'migrator')]:
         api[f'ConnectionStrings__{name}'] = (
             f'Host=127.0.0.1;Port=5432;Database=nocturne;Username=nocturne_{role};Password={passwords[role]}')
-    web = dict(common, HOME='/home/nocturne-web', NODE_ENV='production', PORT='8000',
+    web = dict(common, HOME='/home/nocturne-web', NODE_ENV='production', PORT='8000', HOST='127.0.0.1',
                NOCTURNE_API_HTTP='http://127.0.0.1:8080',
                NOCTURNE_API_URL='http://127.0.0.1:8080', PUBLIC_API_URL='http://127.0.0.1:8080',
                PROTOCOL_HEADER='x-forwarded-proto', HOST_HEADER='x-forwarded-host',
