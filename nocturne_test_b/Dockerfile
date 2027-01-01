@@ -12,10 +12,9 @@ ENV CI=true DOTNET_CLI_TELEMETRY_OPTOUT=1 NODE_OPTIONS=--max-old-space-size=6144
 RUN printf '\n=== Nocturne build phase 1/7: install build tools ===\n' \
     && apt-get update && apt-get install -y --no-install-recommends build-essential pkg-config libssl-dev ca-certificates \
     && npm install -g pnpm@11.5.0
-ADD --checksum=sha256:9917a75ac51941fa0a6211c2ad68d5260da29572141a14b70bd24c9d9d128e57 https://codeload.github.com/smokkelaar/nocturne-personal/tar.gz/934f7dfd5907b1c870df93663429f237fc660fd9 /tmp/source.tar.gz
+ADD --checksum=sha256:a57c20b347b163c3cda10d25af1a1bbc3a960512101b7074d9cbfd0f2fc16dfb https://codeload.github.com/smokkelaar/nocturne-personal/tar.gz/430ba27f2ad14e02553ea3ccf945cb3d5f3c447c /tmp/source.tar.gz
 RUN printf '\n=== Nocturne build phase 2/7: verify and unpack source ===\n' \
     && mkdir /src && tar -xzf /tmp/source.tar.gz --strip-components=1 -C /src
-ADD --keep-git-dir=false https://github.com/ryceg/water-ui.git#8acf0dd2dc9a521bc571bada8f5c00880fb76a70 /src/src/Web/vendor/water-ui
 WORKDIR /src/src/Web
 RUN printf '\n=== Nocturne build phase 3/7: install web dependencies and build bridge ===\n' \
     && pnpm install --frozen-lockfile && pnpm --filter @nocturne/bridge run build
@@ -43,7 +42,7 @@ RUN mkdir -p /out/web/packages/app /out/web/packages/bridge \
     && cp packages/bridge/package.json /out/web/packages/bridge/ \
     && cp -r packages/bridge/dist /out/web/packages/bridge/
 # Use the matching approved Daily runtime/OS; replace its application with our source build.
-FROM ghcr.io/nightscout/nocturne/nocturne-api@sha256:ff9dd9b881dab42e7155167d49e1878214290fada939e3139a5e57e6f786f1c3
+FROM ghcr.io/nightscout/nocturne/nocturne-api@sha256:610ec4bbe48fe44e90af760b20fa612e5d8dd0ec020c135b844cf36a3087f458
 USER root
 RUN --mount=type=bind,from=serviced-dotnet,source=/usr/share/dotnet,target=/mnt/serviced-dotnet \
     set -eu; \

@@ -1,38 +1,31 @@
 {
   "channel": "personal",
   "repository": "smokkelaar/nocturne-personal",
-  "version": "0.4.5",
-  "commit": "934f7dfd5907b1c870df93663429f237fc660fd9",
-  "commit_at": "2026-12-14T13:33:14Z",
+  "version": "0.5.1",
+  "commit": "430ba27f2ad14e02553ea3ccf945cb3d5f3c447c",
+  "commit_at": "2026-12-31T12:47:07Z",
   "upstream": {
     "channel": "main",
-    "commit": "58d7e14d69ace3ee68ba0ceb1abdabea4b072232",
-    "workflow_run": 47649262263,
-    "commit_at": "2026-12-06T12:26:24Z",
-    "published_at": "2026-12-06T12:26:27Z",
+    "commit": "0c0ac22e7074d14932ff2d90564ad3292c16a0f6",
+    "workflow_run": 52412009438,
+    "commit_at": "2026-12-28T23:12:48Z",
+    "published_at": "2026-12-28T23:52:33Z",
     "api": {
-      "tag": "main-58d7e14",
-      "digest": "sha256:ff9dd9b881dab42e7155167d49e1878214290fada939e3139a5e57e6f786f1c3",
+      "tag": "main-0c0ac22",
+      "digest": "sha256:610ec4bbe48fe44e90af760b20fa612e5d8dd0ec020c135b844cf36a3087f458",
       "platforms": {
-        "amd64": "sha256:ff9dd9b881dab42e7155167d49e1878214290fada939e3139a5e57e6f786f1c3",
-        "arm64": "sha256:3d8d00a06efeec16953c22343b6d9db37279616752e27fa58aea60b45ac7a02f"
+        "amd64": "sha256:610ec4bbe48fe44e90af760b20fa612e5d8dd0ec020c135b844cf36a3087f458",
+        "arm64": "sha256:2cc8ec449c0324639068dcbc267bcb4bc6f6c7768ce510d38b1a1edcbcdb6ed3"
       }
     },
     "web": {
-      "tag": "main-58d7e14",
-      "digest": "sha256:56d47957aeeef250e689521fcb81db499614c02694d4d1734ffc58f731bff1f4",
+      "tag": "main-0c0ac22",
+      "digest": "sha256:f661c1b7fb9f765854294280108b4d18d02bfafce89479755e67a31a144f8c38",
       "platforms": {
-        "amd64": "sha256:56d47957aeeef250e689521fcb81db499614c02694d4d1734ffc58f731bff1f4",
-        "arm64": "sha256:6efb7d235a9ece023c7c03fb55995db9cb86cecc18f9920f4a9663a04e9a66cb"
+        "amd64": "sha256:f661c1b7fb9f765854294280108b4d18d02bfafce89479755e67a31a144f8c38",
+        "arm64": "sha256:c9002bf29823e7d982f8ac71f85e961599afb0a7f4da39ba4295b2c3f3312d10"
       }
     }
   },
-  "archive_sha256": "9917a75ac51941fa0a6211c2ad68d5260da29572141a14b70bd24c9d9d128e57",
-  "submodules": [
-    {
-      "path": "src/Web/vendor/water-ui",
-      "repository": "ryceg/water-ui",
-      "commit": "8acf0dd2dc9a521bc571bada8f5c00880fb76a70"
-    }
-  ]
+  "archive_sha256": "a57c20b347b163c3cda10d25af1a1bbc3a960512101b7074d9cbfd0f2fc16dfb"
 }
