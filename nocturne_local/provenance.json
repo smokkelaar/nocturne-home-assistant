@@ -2,10 +2,10 @@
   "format": 1,
   "channel": "official",
   "package": "nocturne_local",
-  "version": "1.0.136801",
+  "version": "1.0.138701",
   "repository": "smokkelaar/nocturne-home-assistant",
-  "wrapper_commit": "f0ce8631c553323a8b0083e641c4a47f533f9f1f",
-  "recipe": "486908ab7bcb36d3f4a22e8e53fd80f2faa464b465a4310241191b44c145efba",
+  "wrapper_commit": "08d7311aeab216e49252ab854526f9792d2433f9",
+  "recipe": "bb6201047564e87bcf0dce178d59ac8435ded142e1edb2f2e8c29612affb3d2e",
   "source_repository": "nightscout/nocturne",
   "source_commit": "0c0ac22e7074d14932ff2d90564ad3292c16a0f6",
   "architectures": [
@@ -24,7 +24,7 @@
   },
   "config": {
     "name": "Nocturne Official Release",
-    "version": "1.0.136801",
+    "version": "1.0.138701",
     "slug": "nocturne_local",
     "description": "Vooraf gebouwd 1.x \u00b7 AMD64/ARM64 \u00b7 0.5.0 \u00b7 HA wrapper 0.1.13. Experimental; not for clinical use.",
     "url": "https://github.com/smokkelaar/nocturne-home-assistant",
@@ -76,9 +76,9 @@
   },
   "previous_config": {
     "name": "Nocturne Official Release",
-    "version": "1.0.130901",
+    "version": "1.0.136801",
     "slug": "nocturne_local",
-    "description": "Vooraf gebouwd 1.x \u00b7 AMD64/ARM64 \u00b7 0.4.1 \u00b7 HA wrapper 0.1.13. Experimental; not for clinical use.",
+    "description": "Vooraf gebouwd 1.x \u00b7 AMD64/ARM64 \u00b7 0.5.0 \u00b7 HA wrapper 0.1.13. Experimental; not for clinical use.",
     "url": "https://github.com/smokkelaar/nocturne-home-assistant",
     "arch": [
       "amd64",
@@ -127,7 +127,7 @@
     "image": "ghcr.io/smokkelaar/nocturne-home-assistant/nocturne-official-{arch}"
   },
   "digests": {
-    "amd64": "sha256:8c861b27ec0c2d52cb13b44e31642598dc8f0773a7439aaef0043413e1eae50c",
-    "aarch64": "sha256:2bb9f09ddece28d94341625486413729fe15763a29bfb628046ee86681db0ffb"
+    "amd64": "sha256:c92c42bfea4f35a3b85d2ef9b222c8e03717d929671f714be7ca6acdbeea4895",
+    "aarch64": "sha256:9ff19b563b101f34427451e4d5c9e02441c9fc8d8b2972c17cc9e29265c64a0f"
   }
 }
