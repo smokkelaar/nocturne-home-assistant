@@ -1,6 +1,6 @@
 {
   "name": "Nocturne Official Release",
-  "version": "1.0.136801",
+  "version": "1.0.138701",
   "slug": "nocturne_local",
   "description": "Vooraf gebouwd 1.x \u00b7 AMD64/ARM64 \u00b7 0.5.0 \u00b7 HA wrapper 0.1.13. Experimental; not for clinical use.",
   "url": "https://github.com/smokkelaar/nocturne-home-assistant",
